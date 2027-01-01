@@ -1,328 +1,137 @@
-<!DOCTYPE html>
-<html lang="az">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mürəbbə dəftəri</title>
-<meta name="claude:search" content="Mürəbbə satışı və borc dəftəri. İcmal, müştərilər, bütün əməliyyatlar və məhsul hesabatı var, hər yazını düzəltmək olur. Azərbaycan dilində satış uçotu proqramı.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap">
+<!doctype html>
+<html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17251f"><meta name="description" content="Mürəbbə alqı-satqısı və ödənişlərin qeydiyyatı"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><title>Mürəbbə dəftəri</title>
 <style>
-:root{--bg:#f6f2ee;--card:#fffdfb;--soft:#f1eae4;--ink:#22161a;--mute:#7d6c70;--line:#eadfd8;--jam:#8c1c40;--jam2:#4d0c25;--gold:#b88a3e;--ok:#1d7a4c;--warn:#9c6200;--bad:#b3261e;--shadow:0 1px 2px #3a101a0d,0 10px 30px -18px #3a101a40}
-@media(prefers-color-scheme:dark){:root{--bg:#130e10;--card:#1e1719;--soft:#2a2023;--ink:#f5eeee;--mute:#ad9a9e;--line:#352a2d;--jam:#d95f82;--jam2:#5a1530;--gold:#d7ad66;--ok:#6fd19c;--warn:#f0b357;--bad:#ff8a80;--shadow:0 10px 30px -18px #000}}
-:root[data-theme="light"]{--bg:#f6f2ee;--card:#fffdfb;--soft:#f1eae4;--ink:#22161a;--mute:#7d6c70;--line:#eadfd8;--jam:#8c1c40;--jam2:#4d0c25;--gold:#b88a3e;--ok:#1d7a4c;--warn:#9c6200;--bad:#b3261e}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.45 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-h1,h2,h3,.big{font-family:"Noto Serif",Georgia,serif;margin:0;letter-spacing:-.01em}
-h2{font-size:22px}h3{font-size:16px;margin:24px 0 10px}
-button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-weight:500;transition:transform .12s,box-shadow .12s,border-color .12s}
-button:hover{border-color:var(--gold)}button:active{transform:scale(.98)}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-button.main{background:linear-gradient(135deg,var(--jam),var(--jam2));color:#fff;border-color:transparent;font-weight:600;box-shadow:var(--shadow)}
-button:disabled{opacity:.5}
-input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
-label{display:block;font-size:12.5px;color:var(--mute);margin-bottom:12px}label>*{margin-top:4px;color:var(--ink);font-size:15px}
-.mute{color:var(--mute);font-size:12.5px}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.hide{display:none!important}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-</style>
-</head>
-<body>
-<style>
-.shell{max-width:1120px;margin:0 auto;padding:18px 14px calc(96px + env(safe-area-inset-bottom))}
-.brand{display:flex;align-items:center;gap:10px;margin-bottom:16px}
-.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--jam),var(--jam2));display:grid;place-items:center;color:#f3d9a4;font:700 19px "Noto Serif",serif;flex:none}
-.brand h1{font-size:19px}
-nav{position:fixed;z-index:5;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:5px;box-shadow:var(--shadow)}
-nav button{border:0;background:none;padding:10px 2px;font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis}
-nav button.on{background:var(--soft);color:var(--jam);font-weight:700}
-@media(min-width:820px){
-.shell{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:start;padding-bottom:40px}
-aside{position:sticky;top:18px}
-nav{position:static;grid-template-columns:1fr;background:none;border:0;box-shadow:none;padding:0}
-nav button{text-align:left;font-size:14.5px;padding:11px 14px}}
-.hero{background:linear-gradient(135deg,var(--jam),var(--jam2));color:#fff;border-radius:22px;padding:20px;box-shadow:var(--shadow)}
-.hero .cap{font-size:12px;opacity:.8}
-.hero .big{font-size:clamp(30px,8vw,42px);margin:2px 0 12px}
-.bar{height:7px;border-radius:9px;background:#ffffff30;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#f3d9a4,#d7ad66)}
-.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.trio b{display:block;font-size:15.5px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
-.item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:12px 14px}
-.item:last-child{border-bottom:0}.item:hover{background:var(--soft)}
-.item .mid{flex:1;min-width:0;overflow-wrap:anywhere}.item .end{text-align:right;white-space:nowrap}
-.av{width:40px;height:40px;border-radius:50%;background:var(--soft);color:var(--jam);display:grid;place-items:center;font-weight:700;flex:none}
-.av.pay{color:var(--ok)}
-.pill{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--soft)}
-.chart{display:flex;align-items:flex-end;gap:8px;height:150px;padding:14px;overflow-x:auto}
-.chart div{flex:1;min-width:54px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px;font-size:11px;color:var(--mute)}
-.chart i{width:100%;max-width:40px;border-radius:7px 7px 2px 2px;background:linear-gradient(var(--jam),var(--jam2))}
-.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:12px 0}
-.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px}.seg button{border:0;background:none;padding:6px 14px}.seg button.on{background:var(--card);box-shadow:var(--shadow)}
-.empty{padding:28px;text-align:center;color:var(--mute)}
-dialog{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:22px;width:min(480px,calc(100vw - 16px));max-height:92vh;padding:20px;box-shadow:0 30px 80px #0006}
-dialog::backdrop{background:#1a0a10aa;backdrop-filter:blur(3px)}
-dialog[open]{animation:up .2s ease-out}@keyframes up{from{transform:translateY(20px);opacity:0}}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.step{display:flex;gap:6px}.step button{width:46px;flex:none;font-size:18px}
-.total{background:var(--soft);border-radius:14px;padding:12px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
-.total b{font:700 22px "Noto Serif",serif}
-#toast{position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 14px;display:flex;gap:12px;align-items:center;white-space:nowrap}
-#toast button{background:none;border:0;color:inherit;text-decoration:underline;padding:0}
-</style>
-<div class="shell">
-<aside><div class="brand"><div class="logo">M</div><div><h1>Mürəbbə dəftəri</h1><div class="mute" id="now"></div></div></div><nav id="nav"></nav></aside>
-<main id="app"><div class="empty">Yüklənir…</div></main>
-</div>
-<dialog id="dlg"></dialog>
-<div id="toast" class="hide" role="status"></div>
+:root{--bg:#f3f5f1;--card:#fff;--ink:#17251f;--muted:#718078;--line:#e4eae5;--green:#1e6548;--green2:#dff1e6;--gold:#c18a35;--red:#b84c46;--shadow:0 12px 35px #1733260d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1100px;margin:auto;padding:22px 22px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:#1e6548;color:white;display:grid;place-items:center;font-size:23px;box-shadow:0 7px 18px #1e654833}.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:750}.brand h1{font-size:23px;line-height:1.15;margin:2px 0 0;letter-spacing:-.04em}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 14px;font-weight:650}.btn.primary{background:var(--green);border-color:var(--green);color:#fff}.btn.danger{color:var(--red)}.btn.small{padding:7px 10px;font-size:13px}.hero{background:linear-gradient(120deg,#173b2b,#276b4c);color:#fff;border-radius:22px;padding:24px 26px;margin-bottom:18px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #ffffff20;border-radius:50%;right:-35px;top:-100px;box-shadow:0 0 0 25px #ffffff08,0 0 0 55px #ffffff06}.hero .eyebrow{color:#c5dfcf}.hero h2{font-size:26px;margin:4px 0 5px;letter-spacing:-.04em}.hero p{margin:0;color:#d5e7dc}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:17px}.stat span{display:block;color:var(--muted);font-size:13px;font-weight:650}.stat strong{display:block;font-size:24px;letter-spacing:-.04em;margin-top:6px;font-variant-numeric:tabular-nums}.stat.balance{background:#fffaf1;border-color:#f1e5cb}.stat.balance strong{color:#9b6822}.tabs{display:flex;gap:7px;margin:18px 0 13px;overflow:auto}.tab{white-space:nowrap;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;color:var(--muted);font-weight:700}.tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}.panel{padding:20px;margin-bottom:14px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.panel h3{font-size:17px;margin:0;letter-spacing:-.02em}.muted{color:var(--muted)}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:680px}th{text-align:left;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding:11px 9px;border-bottom:1px solid var(--line)}td{padding:13px 9px;border-bottom:1px solid #eef1ee;font-size:14px}tr:last-child td{border-bottom:0}.num{font-variant-numeric:tabular-nums;white-space:nowrap}.pill{display:inline-block;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:750;background:#f1f3f1;color:#67736c}.pill.paid{background:#e1f3e8;color:#236443}.pill.partial{background:#fff1d9;color:#93651c}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;font-size:13px;font-weight:700;color:#526159;margin-bottom:5px}.field input,.field select{width:100%;padding:12px;border:1px solid #dce4dd;border-radius:11px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:var(--green);box-shadow:0 0 0 3px #1e654418}.wide{grid-column:1/-1}.form-actions{display:flex;gap:8px;margin-top:15px}.empty{text-align:center;color:var(--muted);padding:30px}.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.search{max-width:250px}.search input{padding:9px 12px;border:1px solid var(--line);border-radius:10px;width:100%}.note{font-size:12px;color:var(--muted);margin-top:12px}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:25px}.hidden{display:none!important}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#17251f;color:white;padding:11px 16px;border-radius:12px;box-shadow:var(--shadow);z-index:9}
+@media(max-width:700px){.shell{padding:14px 13px 40px}.top{align-items:flex-start}.brand h1{font-size:20px}.actions .btn{padding:9px 11px}.hero{padding:20px;border-radius:18px}.hero h2{font-size:23px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:14px}.stat strong{font-size:21px}.panel{padding:15px;border-radius:15px}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.btn{font-size:14px}.table-wrap{margin:0 -5px}td{font-size:14px;padding:12px 7px}th{padding:10px 7px;font-size:11px}}
+@media(prefers-color-scheme:dark){body.auto{--bg:#101713;--card:#19231d;--ink:#eaf1eb;--muted:#9aa99f;--line:#2b3930;--green2:#203d2d;--shadow:0 12px 35px #0003}body.auto .stat.balance{background:#2a251b;border-color:#4b3b21}body.auto .field input,body.auto .field select,body.auto .search input{background:#111a15;color:var(--ink);border-color:#34453a}body.auto td{border-color:#27352b}body.auto .tab{background:var(--card);color:var(--muted);border-color:var(--line)}body.auto .tab.active{background:#dcebe0;color:#173b2b}body.auto .btn{background:var(--card);color:var(--ink);border-color:var(--line)}body.auto .btn.primary{background:#347d59;color:#fff}body.auto .pill{background:#29362e;color:#bdc9c0}body.auto .pill.paid{background:#1c422d;color:#9be0b4}body.auto .pill.partial{background:#4a381c;color:#f0cb83}}
+body.dark{--bg:#101713;--card:#19231d;--ink:#eaf1eb;--muted:#9aa99f;--line:#2b3930;--shadow:0 12px 35px #0003}body.dark .stat.balance{background:#2a251b;border-color:#4b3b21}body.dark .field input,body.dark .field select,body.dark .search input{background:#111a15;color:var(--ink);border-color:#34453a}body.dark td{border-color:#27352b}body.dark .tab{background:var(--card);color:var(--muted);border-color:var(--line)}body.dark .tab.active{background:#dcebe0;color:#173b2b}body.dark .btn{background:var(--card);color:var(--ink);border-color:var(--line)}body.dark .btn.primary{background:#347d59;color:#fff}body.dark .pill{background:#29362e;color:#bdc9c0}body.dark .pill.paid{background:#1c422d;color:#9be0b4}body.dark .pill.partial{background:#4a381c;color:#f0cb83}
+
+/* Premium visual refinement */
+:root{
+ --bg:#f5f6f2;--card:#ffffff;--ink:#192820;--muted:#77857b;--line:#e6ebe5;
+ --green:#245c43;--green2:#e7f1e9;--gold:#b88a48;--red:#b84c46;
+ --shadow:0 8px 28px rgba(27,49,36,.055),0 1px 2px rgba(27,49,36,.035);
+}
+body{letter-spacing:-.012em;font-size:16px;-webkit-font-smoothing:antialiased}
+.shell{max-width:1160px;padding-top:28px}
+.top{margin-bottom:28px}
+.logo{background:linear-gradient(145deg,#2d7451,#17442f);border:1px solid #ffffff30;box-shadow:0 8px 20px #1e654829}
+.brand h1{font-size:25px;font-weight:780;letter-spacing:-.055em}
+.eyebrow{letter-spacing:.14em;font-size:11px}
+.hero{min-height:172px;padding:30px 32px;border:1px solid #ffffff18;background:radial-gradient(circle at 88% 15%,#ffffff18,transparent 25%),linear-gradient(118deg,#173b2b 0%,#20583d 58%,#2d704d 100%);box-shadow:0 16px 36px #173b2b20}
+.hero h2{font-size:29px;font-weight:760;letter-spacing:-.055em;margin-top:9px}
+.hero p{font-size:15px;color:#dce9df}
+.stats{gap:14px;margin-bottom:22px}
+.stat{padding:20px 19px;border-radius:18px;transition:transform .18s ease,box-shadow .18s ease}
+.stat:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(27,49,36,.09)}
+.stat span{font-size:13px;letter-spacing:.005em}
+.stat strong{font-size:26px;font-weight:760;letter-spacing:-.055em;margin-top:8px}
+.stat.balance{background:linear-gradient(145deg,#fffaf0,#fffdf8);border-color:#efe4cf}
+.stat.balance strong{color:#98702f}
+.tabs{gap:8px;margin:22px 0 15px;padding:4px 0}
+.tab{padding:10px 17px;font-size:14px;border-radius:11px;transition:all .16s ease}
+.tab.active{background:#203d2d;box-shadow:0 4px 12px #203d2d20}
+.panel{padding:23px;border-radius:19px;box-shadow:var(--shadow)}
+.panel-head{margin-bottom:18px}
+.panel h3{font-size:18px;font-weight:760;letter-spacing:-.035em}
+th{font-size:11px;letter-spacing:.085em;padding:13px 11px;background:color-mix(in srgb,var(--card) 92%,var(--bg));}
+td{padding:15px 11px;font-size:14px;line-height:1.45}
+tbody tr{transition:background .14s ease}
+tbody tr:hover{background:color-mix(in srgb,var(--green2) 45%,transparent)}
+.pill{padding:5px 10px;font-size:11px;letter-spacing:.01em}
+.btn{border-radius:11px;padding:10px 15px;font-size:14px;font-weight:700;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 5px 13px #17251f12}
+.btn.primary{background:linear-gradient(135deg,#286b4b,#1d563b);box-shadow:0 5px 13px #1e654825}
+.btn.primary:hover{background:linear-gradient(135deg,#327b57,#205e40)}
+.field label{font-size:13px;margin-bottom:7px}
+.field input,.field select{min-height:46px;padding:12px 13px;border-radius:12px;font-size:15px}
+.search input{min-height:42px}
+.note{line-height:1.6}
+.footer{padding-top:8px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #82b99a;outline-offset:2px}
+@media(max-width:700px){
+ body{font-size:16px}
+ .shell{padding:13px 13px 38px}
+ .top{margin-bottom:18px}
+ .brand h1{font-size:21px}
+ .logo{width:44px;height:44px;border-radius:14px}
+ .hero{min-height:150px;padding:22px 20px;border-radius:19px;margin-bottom:13px}
+ .hero h2{font-size:24px;line-height:1.2;margin:7px 0}
+ .hero p{font-size:14px;max-width:260px;line-height:1.55}
+ .stats{gap:9px;margin-bottom:16px}
+ .stat{padding:15px 14px;border-radius:15px;min-height:91px}
+ .stat span{font-size:12px;line-height:1.35}
+ .stat strong{font-size:22px;margin-top:7px}
+ .tabs{margin:16px 0 12px;gap:7px}
+ .tab{font-size:14px;padding:10px 13px}
+ .panel{padding:16px 14px;border-radius:16px}
+ .panel h3{font-size:17px}
+ td{font-size:14px;padding:13px 9px}
+ th{font-size:10px;padding:11px 9px}
+ .field label{font-size:14px}
+ .field input,.field select{font-size:16px;min-height:49px}
+ .btn{min-height:42px}
+ .actions .btn{font-size:13px}
+}
+@media(prefers-color-scheme:dark){
+ body.auto{--bg:#101713;--card:#19231d;--ink:#edf3ee;--muted:#a0afa5;--line:#2c3b31;--green2:#233d2d;--shadow:0 10px 30px #0003}
+ body.auto .stat.balance{background:linear-gradient(145deg,#29251d,#211f19);border-color:#4a3b24}
+ body.auto .stat.balance strong{color:#e0b76d}
+ body.auto .hero{background:radial-gradient(circle at 88% 15%,#ffffff15,transparent 25%),linear-gradient(118deg,#102b1e,#17442e 60%,#20583b)}
+ body.auto .tab.active{background:#dcebe0;color:#183b29}
+ body.auto th{background:#1b2820}
+ body.auto tbody tr:hover{background:#22352a}
+ body.auto .btn.primary{background:linear-gradient(135deg,#347d59,#286444)}
+}
+body.dark{--bg:#101713;--card:#19231d;--ink:#edf3ee;--muted:#a0afa5;--line:#2c3b31;--green2:#233d2d;--shadow:0 10px 30px #0003}
+body.dark .stat.balance{background:linear-gradient(145deg,#29251d,#211f19);border-color:#4a3b24}
+body.dark .stat.balance strong{color:#e0b76d}
+body.dark .hero{background:radial-gradient(circle at 88% 15%,#ffffff15,transparent 25%),linear-gradient(118deg,#102b1e,#17442e 60%,#20583b)}
+body.dark .tab.active{background:#dcebe0;color:#183b29}
+body.dark th{background:#1b2820}
+body.dark tbody tr:hover{background:#22352a}
+body.dark .btn.primary{background:linear-gradient(135deg,#347d59,#286444)}
+body.dark .stat{border-color:#2c3b31}
+
+</style></head><body class="auto"><main class="shell">
+<header class="top"><div class="brand"><div class="logo">🍯</div><div><div class="eyebrow">Hesabat və nəzarət</div><h1>Mürəbbə dəftəri</h1></div></div><div class="actions"><button class="btn" id="themeBtn" title="Görünüş">◐ Avto</button><button class="btn" id="exportBtn">↓ Yedəklə</button></div></header>
+<section class="hero"><div class="eyebrow">Cari hesab · 2026</div><h2>Çingiz dayı ilə hesablaşma</h2><p>Bütün mallar, borclar və ödənişlər bir yerdə.</p></section>
+<section class="stats"><div class="stat"><span>Ümumi borc</span><strong id="totalDebt">—</strong></div><div class="stat"><span>Ödənilib</span><strong id="totalPaid">—</strong></div><div class="stat balance"><span>Qalan borc</span><strong id="balance">—</strong></div><div class="stat"><span>Artıq ödəniş</span><strong id="overpay">—</strong></div></section>
+<nav class="tabs"><button class="tab active" data-tab="overview">Ümumi baxış</button><button class="tab" data-tab="debts">Mallar və borclar</button><button class="tab" data-tab="payments">Ödənişlər</button><button class="tab" data-tab="add">Yeni qeyd</button></nav>
+<section id="overview" class="view"><div class="panel"><div class="panel-head"><h3>Son əməliyyatlar</h3><span class="muted" id="recordCount"></span></div><div id="recent"></div></div><div class="panel"><h3>Hesabın qaydası</h3><p class="muted" style="font-size:14px;margin-bottom:0">Daxil edilən hər ödəniş avtomatik olaraq ən köhnə borcdan başlayaraq bölüşdürülür. Beləliklə, hər malın nə qədərinin ödənildiyi və qalıq borcu ayrıca izlənir. Artıq ödəniş ayrıca göstərilir.</p></div></section>
+<section id="debts" class="view hidden"><div class="panel"><div class="panel-head"><h3>Mallar və borclar</h3><div class="tools"><div class="search"><input id="debtSearch" placeholder="Axtar..."></div><button class="btn primary small" id="addDebtBtn">+ Mal / borc</button></div></div><div class="table-wrap" id="debtTable"></div></div></section>
+<section id="payments" class="view hidden"><div class="panel"><div class="panel-head"><h3>Ödəniş tarixçəsi</h3><button class="btn primary small" id="addPaymentBtn">+ Ödəniş</button></div><div class="table-wrap" id="paymentTable"></div></div></section>
+<section id="add" class="view hidden"><div class="panel"><h3 id="formTitle">Yeni mal / borc əlavə et</h3><form id="debtForm"><input type="hidden" id="editId"><div class="formgrid"><div class="field"><label for="dDate">Tarix</label><input type="date" id="dDate" required></div><div class="field"><label for="dDesc">Malın adı / izah</label><input id="dDesc" placeholder="Məs: Gilas mürəbbəsi" required></div><div class="field"><label for="dJars">Banka sayı</label><input type="number" id="dJars" min="0" step="1" value="0"></div><div class="field"><label for="dKg">Bir bankanın çəkisi (kq)</label><input type="number" id="dKg" min="0" step="0.1" value="3"></div><div class="field"><label for="dPrice">Bir bankanın qiyməti (AZN)</label><input type="number" id="dPrice" min="0" step="0.01" value="0"></div><div class="field"><label for="dAmount">Məbləğ (AZN) — avtomatik</label><input type="number" id="dAmount" min="0" step="0.01" placeholder="Banka × qiymət"></div></div><div class="form-actions"><button class="btn primary" type="submit">Yadda saxla</button><button class="btn" type="button" id="cancelDebt">Ləğv et</button></div><p class="note">Köhnə borc kimi qeyd daxil etmək üçün banka sayını 0 saxlayıb məbləği əl ilə yazın.</p></form></div>
+<div class="panel"><h3>Ödəniş daxil et</h3><form id="paymentForm"><div class="formgrid"><div class="field"><label for="pDate">Tarix</label><input type="date" id="pDate" required></div><div class="field"><label for="pAmount">Məbləğ (AZN)</label><input type="number" id="pAmount" min="0.01" step="0.01" required placeholder="0.00"></div><div class="field wide"><label for="pNote">Necə verdi / qeyd</label><input id="pNote" placeholder="Nağd, köçürmə və s."></div></div><div class="form-actions"><button class="btn primary" type="submit">Ödənişi qeydə al</button></div></form></div></section>
+<div class="footer">Məlumatlar bu cihazda saxlanılır · Offline işləyir · Müntəzəm yedəkləmə edin</div></main><div id="toast" class="toast hidden"></div>
 <script>
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const num=v=>{const n=Number(String(v??'').trim().replace(/\s/g,'').replace(',','.'));return isFinite(n)?n:NaN};
-const q=v=>Math.round((Number(v)||0)*100);            // qəpik
-const money=c=>(c/100).toLocaleString('de-DE',{maximumFractionDigits:2})+' ₼';
-const dmy=d=>/^\d{4}-\d\d-\d\d$/.test(d)?d.split('-').reverse().join('.'):esc(d);
-const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
-const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-
-let db=null,dl=null;
-const view={tab:'home',cid:null,q:'',type:'all',who:'',month:'',item:'',sort:'due'};
-const data={customers:null,sales:null,payments:null};
-const byDate=(a,b)=>String(a.date).localeCompare(String(b.date))||(a.at||0)-(b.at||0);
-// Ödənişlər ən köhnə borcdan başlayaraq silinir
-function account(cid){
-  const sales=data.sales.filter(s=>s.cid===cid).sort(byDate);
-  const pays=data.payments.filter(p=>p.cid===cid).sort(byDate);
-  const total=sales.reduce((t,s)=>t+q(s.amount),0),paid=pays.reduce((t,p)=>t+q(p.amount),0);
-  let left=paid;
-  const lines=sales.map(s=>{const a=q(s.amount),got=Math.min(a,left);left-=got;return{...s,a,got,due:a-got}});
-  return{lines,pays,total,paid,due:Math.max(0,total-paid),extra:Math.max(0,paid-total)};
-}
-
-const saleTitle=s=>s.old?'Köhnə borc':s.item;
-const saleDetail=s=>s.old?'':`${s.jars} banka${s.kg?' × '+s.kg+' kq':''} × ${money(q(s.price))}`;
-const low=s=>String(s??'').toLocaleLowerCase('az');
-const MONTHS=['Yanvar','Fevral','Mart','Aprel','May','İyun','İyul','Avqust','Sentyabr','Oktyabr','Noyabr','Dekabr'];
-const monthName=m=>MONTHS[+m.slice(5,7)-1]+' '+m.slice(0,4);
-const person=id=>data.customers.find(c=>c.id===id);
-const initials=n=>esc(String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toLocaleUpperCase('az'));
-const empty=t=>`<div class="empty">${t}</div>`;
-const panel=(rows,none)=>`<div class="panel">${rows.join('')||empty(none)}</div>`;
-
-// bütün əməliyyatlar, hər satışın ödənilmə vəziyyəti ilə
-function operations(){
-  const ops=[];
-  data.customers.forEach(c=>{const a=account(c.id);
-    a.lines.forEach(s=>ops.push({...s,kind:'sale'}));
-    a.pays.forEach(p=>ops.push({...p,a:q(p.amount),kind:'pay'}))});
-  return ops.sort(byDate).reverse();
-}
-function opRow(o,showWho){
-  const pay=o.kind==='pay',who=esc(person(o.cid)?.name||'?');
-  const state=pay?'':o.due===0?'<span class="pill ok">Ödənilib</span>':o.got?`<span class="pill warn">Qalıq ${money(o.due)}</span>`:'<span class="pill bad">Ödənilməyib</span>';
-  return `<button class="item" data-edit="${pay?'pay':'sale'}" data-id="${esc(o.id)}"><span class="av ${pay?'pay':''}">${pay?'↓':o.old?'↺':initials(o.item)}</span>
-  <span class="mid"><b>${pay?'Ödəniş':esc(saleTitle(o))}</b><div class="mute">${[dmy(o.date),showWho?who:'',pay?'':saleDetail(o)].filter(Boolean).join(' · ')}</div>${o.note?`<div class="mute">✎ ${esc(o.note)}</div>`:''}</span>
-  <span class="end"><b class="${pay?'ok':''}">${pay?'+ ':''}${money(o.a)}</b><div>${state}</div></span></button>`;
-}
-function hero(label,t,p,d,extra){
-  const pct=t?Math.min(100,Math.round(p/t*100)):0;
-  return `<div class="hero"><div class="cap">${label}</div><div class="big">${money(d)}</div><div class="bar"><i style="width:${pct}%"></i></div><div class="cap" style="margin-top:5px">${pct}% ödənilib${extra?' · Avans: '+money(extra):''}</div><div class="trio"><div><span class="cap">Satış + köhnə borc</span><b>${money(t)}</b></div><div><span class="cap">Alınan ödəniş</span><b>${money(p)}</b></div><div><span class="cap">Satılan banka</span><b id="jars"></b></div></div></div>`;
-}
-const jarCount=list=>list.filter(s=>!s.old).reduce((t,s)=>t+Number(s.jars),0);
-const personRow=c=>`<button class="item" data-cid="${esc(c.id)}"><span class="av">${initials(c.name)}</span><span class="mid"><b>${esc(c.name)}</b><div class="mute">${c.phone?esc(c.phone)+' · ':''}Ödənilib ${money(c.acc.paid)} / ${money(c.acc.total)}</div></span><span class="end"><b class="${c.acc.due?'bad':'ok'}">${money(c.acc.due)}</b><div class="mute">${c.acc.extra?'avans '+money(c.acc.extra):'qalan borc'}</div></span></button>`;
-const people=()=>data.customers.map(c=>({...c,acc:account(c.id)}));
-const title=(t,btns)=>`<div class="between" style="margin-bottom:14px"><h2>${t}</h2><div class="row">${btns||''}</div></div>`;
-const addBtns='<button class="main" data-new="sale">+ Satış</button><button data-new="pay">+ Ödəniş</button>';
-const opt=(v,label,cur)=>`<option value="${esc(v)}" ${v===cur?'selected':''}>${esc(label)}</option>`;
-const seg=()=>`<div class="seg">${[['all','Hamısı'],['sale','Satışlar'],['pay','Ödənişlər']].map(([v,l])=>`<button data-type="${v}" class="${view.type===v?'on':''}">${l}</button>`).join('')}</div>`;
-
-function render(){
-  if(Object.values(data).some(v=>v===null))return;
-  if(view.cid&&!person(view.cid))view.cid=null;
-  $('#nav').innerHTML=[['home','İcmal'],['people','Müştərilər'],['ledger','Əməliyyatlar'],['items','Mürəbbələr']].map(([k,l])=>`<button data-tab="${k}" class="${view.tab===k?'on':''}">${l}</button>`).join('');
-  const focus=document.activeElement?.id;
-  const all=people(),sum=k=>all.reduce((t,c)=>t+c.acc[k],0);
-  let h='',jars=null;
-  if(view.cid){
-    const c=person(view.cid),a=account(c.id);jars=jarCount(a.lines);
-    h=title(esc(c.name),'<button data-back>← Geri</button><button data-edit="cust" data-id="'+esc(c.id)+'">Məlumatı dəyiş</button>')+
-     (c.phone||c.note?`<p class="mute" style="margin-top:-6px">${[c.phone,c.note].filter(Boolean).map(esc).join(' · ')}</p>`:'')+
-     hero('Qalan borc',a.total,a.paid,a.due,a.extra)+
-     `<div class="row" style="margin-top:14px">${addBtns}<button data-report>Hesabatı kopyala</button></div><div class="between" style="margin:20px 0 10px">${seg()}<span class="mute">Dəyişmək üçün sətrə toxunun</span></div><div id="list"></div>`;
-  }else if(view.tab==='home'){
-    jars=jarCount(data.sales);
-    const months={};data.sales.filter(s=>!s.old).forEach(s=>{const m=s.date.slice(0,7);months[m]=(months[m]||0)+q(s.amount)});
-    const keys=Object.keys(months).sort().slice(-8),max=Math.max(1,...keys.map(k=>months[k]));
-    h=title('İcmal',addBtns)+hero('Sizə qaytarılmalı borc',sum('total'),sum('paid'),sum('due'),sum('extra'))+
-     `<h3>Aylar üzrə satış</h3><div class="panel">${keys.length?`<div class="chart">${keys.map(k=>`<div><span>${money(months[k])}</span><i style="height:${Math.round(months[k]/max*70)}%"></i><span>${MONTHS[+k.slice(5)-1].slice(0,3)} ${k.slice(2,4)}</span></div>`).join('')}</div>`:empty('Hələ satış yoxdur.')}</div>
-     <h3>Ən çox borcu olanlar</h3>${panel(all.filter(c=>c.acc.due).sort((a,b)=>b.acc.due-a.acc.due).slice(0,5).map(personRow),'Borcu olan yoxdur.')}
-     <h3>Son əməliyyatlar</h3>${panel(operations().slice(0,6).map(o=>opRow(o,true)),'Hələ əməliyyat yoxdur.')}`;
-  }else if(view.tab==='people'){
-    h=title('Müştərilər','<button class="main" data-new="cust">+ Müştəri</button>')+
-     `<div class="filters"><input id="q" placeholder="Ad və ya telefon axtar" value="${esc(view.q)}"><select id="sort">${opt('due','Borcu çox olan əvvəl',view.sort)}${opt('name','Ada görə',view.sort)}</select></div><div id="list"></div>`;
-  }else if(view.tab==='ledger'){
-    const months=[...new Set([...data.sales,...data.payments].map(x=>x.date.slice(0,7)))].sort().reverse();
-    const items=[...new Set(data.sales.filter(s=>!s.old).map(s=>s.item))].sort((a,b)=>a.localeCompare(b,'az'));
-    h=title('Bütün əməliyyatlar',addBtns)+seg()+
-     `<div class="filters"><input id="q" placeholder="Mal, qeyd axtar" value="${esc(view.q)}"><select id="who">${opt('','Bütün müştərilər',view.who)}${data.customers.map(c=>opt(c.id,c.name,view.who)).join('')}</select><select id="month">${opt('','Bütün aylar',view.month)}${months.map(m=>opt(m,monthName(m),view.month)).join('')}</select><select id="item">${opt('','Bütün mallar',view.item)}${items.map(i=>opt(i,i,view.item)).join('')}</select></div><div id="list"></div>`;
-  }else{
-    const m={};
-    data.sales.filter(s=>!s.old).forEach(s=>{const k=low(s.item.trim());const g=m[k]||(m[k]={name:s.item,jars:0,sum:0,who:{}});g.jars+=Number(s.jars);g.sum+=q(s.amount);g.who[s.cid]=(g.who[s.cid]||0)+Number(s.jars)});
-    const list=Object.values(m).sort((a,b)=>b.sum-a.sum);
-    h=title('Mürəbbələr')+(list.map(g=>`<div class="panel" style="margin-bottom:12px"><button class="item" data-product="${esc(g.name)}"><span class="av">${initials(g.name)}</span><span class="mid"><b>${esc(g.name)}</b><div class="mute">${g.jars} banka · orta qiymət ${money(Math.round(g.sum/g.jars))}</div></span><span class="end"><b>${money(g.sum)}</b><div class="mute">satışlara bax →</div></span></button>${Object.entries(g.who).map(([id,n])=>`<button class="item" data-cid="${esc(id)}"><span class="mid mute">${esc(person(id)?.name||'?')}</span><span class="end mute">${n} banka</span></button>`).join('')}</div>`).join('')||panel([],'Hələ satış yoxdur.'));
-  }
-  $('#app').innerHTML=h;
-  if($('#jars'))$('#jars').textContent=jars;
-  renderList();
-  if(focus==='q'&&$('#q')){const i=$('#q');i.focus();i.setSelectionRange(i.value.length,i.value.length)}
-}
-function renderList(){
-  const box=$('#list');if(!box)return;
-  const s=low(view.q);
-  if(view.cid){box.innerHTML=panel(operations().filter(o=>o.cid===view.cid&&(view.type==='all'||o.kind===view.type)).map(o=>opRow(o,false)),'Hələ yazı yoxdur.')}
-  else if(view.tab==='people'){
-    const rows=people().filter(c=>low(c.name+' '+(c.phone||'')).includes(s)).sort((a,b)=>(view.sort==='due'?b.acc.due-a.acc.due:0)||a.name.localeCompare(b.name,'az'));
-    box.innerHTML=panel(rows.map(personRow),'Müştəri tapılmadı.');
-  }else{
-    const ops=operations().filter(o=>(view.type==='all'||o.kind===view.type)&&(!view.who||o.cid===view.who)&&(!view.month||o.date.startsWith(view.month))&&(!view.item||(o.kind==='sale'&&o.item===view.item))&&(!s||low([o.item,o.note,o.old?'köhnə borc':'',o.kind==='pay'?'ödəniş':''].join(' ')).includes(s)));
-    const t=k=>ops.filter(o=>o.kind===k).reduce((n,o)=>n+o.a,0);
-    box.innerHTML=`<p class="mute">${ops.length} yazı · Satış ${money(t('sale'))} · Ödəniş ${money(t('pay'))} · ${jarCount(ops.filter(o=>o.kind==='sale'))} banka</p>`+panel(ops.map(o=>opRow(o,true)),'Bu filtrə uyğun yazı yoxdur.');
-  }
-  if(view.tab==='people'&&!view.cid&&dl)box.insertAdjacentHTML('beforeend','<p><button data-csv>Ehtiyat surət yüklə (CSV)</button></p>');
-}
-function report(c){
-  const a=account(c.id);
-  return [`${c.name} — hesabat (${dmy(today())})`,'',...a.lines.map(s=>`${dmy(s.date)} ${saleTitle(s)}${s.old?'':' ('+saleDetail(s)+')'}: ${money(s.a)}`),'','Ödənişlər:',...(a.pays.length?a.pays.map(p=>`${dmy(p.date)}: ${money(q(p.amount))}`):['yoxdur']),'',`Cəmi: ${money(a.total)}`,`Ödənilib: ${money(a.paid)}`,a.extra?`Artıq ödəniş: ${money(a.extra)}`:`Qalan borc: ${money(a.due)}`].join('\n');
-}
-function csv(){
-  const cell=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
-  const dec=v=>String(v??'').replace('.',',');
-  const name=id=>data.customers.find(c=>c.id===id)?.name||'';
-  const rows=[['Növ','Müştəri','Tarix','Təsvir','Banka','Çəki (kq)','Qiymət','Məbləğ','Qeyd'],
-   ...data.sales.slice().sort(byDate).map(s=>['Borc',name(s.cid),s.date,saleTitle(s),s.jars,dec(s.kg),dec(s.price),dec(s.amount),s.note]),
-   ...data.payments.slice().sort(byDate).map(p=>['Ödəniş',name(p.cid),p.date,'','','','',dec(p.amount),p.note])];
-  return '\ufeff'+rows.map(r=>r.map(cell).join(';')).join('\r\n');
-}
-
-
-const field=(label,name,val,extra='')=>`<label>${label}<input name="${name}" value="${esc(val)}" ${extra}></label>`;
-let toastTimer;
-function toast(text,undo){
-  const t=$('#toast');clearTimeout(toastTimer);
-  t.textContent=text;t.classList.remove('hide');
-  if(undo){const b=document.createElement('button');b.textContent='Geri al';b.onclick=async()=>{t.classList.add('hide');try{await undo()}catch{toast('Geri qaytarmaq alınmadı')}};t.append(b)}
-  toastTimer=setTimeout(()=>t.classList.add('hide'),undo?8000:2500);
-}
-const collOf={cust:'customers',sale:'sales',pay:'payments'};
-const strip=({id,...rest})=>rest;
-
-function openForm(kind,id,preset){
-  const d=$('#dlg'),coll=collOf[kind];
-  const old=id?data[coll].find(x=>x.id===id):null;
-  const v=old||preset||{date:today(),cid:view.cid||view.who||(data.customers.length===1?data.customers[0].id:'')};
-  if(kind!=='cust'&&!data.customers.length)return openForm('cust');
-  const whoSelect=()=>`<label>Müştəri<select name="cid">${opt('','Seçin…',v.cid||'')}${data.customers.map(c=>opt(c.id,c.name,v.cid)).join('')}</select></label>`;
-  let head,body;
-  if(kind==='cust'){head=old?'Müştəri məlumatı':'Yeni müştəri';body=field('Ad','fullname',v.name||'')+field('Telefon','phone',v.phone||'','type="tel"')+field('Qeyd (ünvan və s.)','note',v.note||'')}
-  if(kind==='pay'){head=old?'Ödənişə düzəliş':'Yeni ödəniş';body=whoSelect()+field('Məbləğ (AZN)','amount',v.amount??'','inputmode="decimal"')+'<p id="left" class="mute"></p>'+field('Tarix','date',v.date,'type="date"')+field('Necə verdi / qeyd','note',v.note||'','placeholder="Nağd, kartla…"')}
-  if(kind==='sale'){
-    head=old?'Satışa düzəliş':'Yeni satış';
-    const items=[...new Set(data.sales.filter(s=>!s.old).map(s=>s.item))];
-    body=whoSelect()+`<label>Növ<select name="type">${opt('jam','Mal satışı',v.old?'old':'jam')}${opt('old','Köhnə borc',v.old?'old':'jam')}</select></label>`+
-    `<div id="jam">${field('Mürəbbə / mal','product',v.item||'','list="items" autocomplete="off"')}<datalist id="items">${items.map(i=>`<option value="${esc(i)}">`).join('')}</datalist>
-    <label>Banka sayı<div class="step"><button type="button" data-step="-1" aria-label="Azalt">−</button><input name="jars" inputmode="numeric" value="${esc(v.jars??'')}"><button type="button" data-step="1" aria-label="Artır">+</button></div></label>
-    <div class="two">${field('Çəki (kq)','kg',v.kg??3,'inputmode="decimal"')}${field('Bir bankanın qiyməti','price',v.price??'','inputmode="decimal"')}</div><div class="total"><span>Məbləğ</span><b id="sum"></b></div></div>
-    <div id="oldsum">${field('Borcun məbləği (AZN)','amount',v.old?v.amount:'','inputmode="decimal"')}</div>`+field('Tarix','date',v.date,'type="date"')+`<label>Qeyd<textarea name="note" rows="3">${esc(v.note||'')}</textarea></label>`;
-  }
-  d.innerHTML=`<form novalidate><div class="between" style="margin-bottom:14px"><h2>${head}</h2><button type="button" id="cancel" aria-label="Bağla">✕</button></div>${body}<p class="bad" id="err"></p><div class="between"><div class="row">${old?'<button type="button" id="del" class="bad">Sil</button>':''}${old&&kind!=='cust'?'<button type="button" id="dup">Təkrarla</button>':''}</div><button class="main" id="save">Yadda saxla</button></div></form>`;
-  const f=d.querySelector('form'),el=n=>f.elements[n];
-  const sync=()=>{
-    if(kind==='sale'){const o=el('type').value==='old';$('#jam').classList.toggle('hide',o);$('#oldsum').classList.toggle('hide',!o);const t=num(el('jars').value)*num(el('price').value);$('#sum').textContent=money(t>0?q(t):0)}
-    if(kind==='pay'){const c=el('cid').value;$('#left').textContent=c?'Bu müştərinin hazırkı borcu: '+money(account(c).due):''}
-  };
-  if(kind==='sale'){
-    el('product').addEventListener('change',()=>{const last=data.sales.filter(s=>s.item===el('product').value).sort(byDate).pop();if(last){el('price').value=last.price;el('kg').value=last.kg}sync()});
-    f.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{el('jars').value=Math.max(1,(num(el('jars').value)||0)+Number(b.dataset.step));sync()});
-  }
-  f.addEventListener('input',sync);f.addEventListener('change',sync);sync();
-  $('#cancel').onclick=()=>d.close();
-  if($('#dup'))$('#dup').onclick=()=>{d.close();openForm(kind,null,{...strip(old),date:today()})};
-  let armed=false;
-  if(old)$('#del').onclick=async e=>{
-    if(!armed){armed=true;e.target.textContent=kind==='cust'?'Bütün yazıları ilə silinsin?':'Silinsin?';return}
-    const gone=[[coll,old]];
-    if(kind==='cust')for(const k of ['sales','payments'])data[k].filter(x=>x.cid===id).forEach(x=>gone.push([k,x]));
-    const ok=await run(async()=>{for(const [k,x] of gone.slice().reverse())await db.doc(k+'/'+x.id).delete()});
-    if(ok)toast('Silindi',async()=>{for(const [k,x] of gone)await db.doc(k+'/'+x.id).set(strip(x))});
-  };
-  f.onsubmit=async e=>{
-    e.preventDefault();
-    const fail=m=>{$('#err').textContent=m};
-    const val=n=>el(n).value.trim();
-    let doc;
-    if(kind==='cust'){if(!val('fullname'))return fail('Adı yazın.');doc={name:val('fullname'),phone:val('phone'),note:val('note')}}
-    else{
-      if(!val('cid'))return fail('Müştərini seçin.');
-      if(!val('date'))return fail('Tarixi seçin.');
-      doc={cid:val('cid'),date:val('date'),note:val('note')};
-      if(kind==='pay'||val('type')==='old'){
-        const a=num(val('amount'));if(!(a>0))return fail('Məbləği düzgün yazın.');
-        doc.amount=q(a)/100;if(kind==='sale')doc.old=true;
-      }else{
-        const jars=num(val('jars')),price=num(val('price')),kg=val('kg')?num(val('kg')):0;
-        if(!val('product'))return fail('Mürəbbənin adını yazın.');
-        if(!(jars>0)||!(price>0)||!(kg>=0))return fail('Say, çəki və qiyməti düzgün yazın.');
-        Object.assign(doc,{item:val('product'),jars,kg,price,amount:q(jars*price)/100,old:false});
-      }
-    }
-    doc.at=old?.at||Date.now();
-    if(await run(()=>db.doc(coll+'/'+(id||newId())).set(doc)))toast('Yadda saxlanıldı');
-  };
-  async function run(job){
-    $('#save').disabled=true;
-    try{await job();d.close();render();return true}
-    catch{$('#save').disabled=false;$('#err').textContent='Yadda saxlanmadı. İnterneti yoxlayıb yenidən cəhd edin.';return false}
-  }
-  d.showModal();
-}
-function showText(text){
-  const d=$('#dlg');
-  d.innerHTML=`<h2 style="margin-bottom:12px">Hesabat</h2><textarea readonly rows="14"></textarea><div class="row" style="margin-top:8px"><button class="main" id="copy">Kopyala</button><button id="cancel">Bağla</button></div>`;
-  const t=d.querySelector('textarea');t.value=text;
-  $('#cancel').onclick=()=>d.close();
-  $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(text);$('#copy').textContent='Kopyalandı'}catch{t.select();$('#copy').textContent='Seçildi, əl ilə kopyalayın'}};
-  d.showModal();
-}
-
-document.addEventListener('click',async e=>{
-  const b=e.target.closest('#app button, #nav button');if(!b)return;
-  const s=b.dataset;
-  const go=()=>{render();scrollTo(0,0)};
-  if(s.tab){Object.assign(view,{tab:s.tab,cid:null,q:'',type:'all',who:'',month:'',item:''});go()}
-  else if(s.cid){view.cid=s.cid;view.type='all';go()}
-  else if('back' in s){view.cid=null;view.type='all';go()}
-  else if(s.type){view.type=s.type;render()}
-  else if(s.product){Object.assign(view,{tab:'ledger',item:s.product,type:'all',q:'',who:'',month:''});go()}
-  else if(s.edit)openForm(s.edit,s.id);
-  else if(s.new)openForm(s.new);
-  else if('report' in s)showText(report(person(view.cid)));
-  else if('csv' in s){try{await dl.save({filename:'murebbe-'+today()+'.csv',data:csv()})}catch{}}
-});
-document.addEventListener('input',e=>{if(e.target.id==='q'){view.q=e.target.value;renderList()}});
-document.addEventListener('change',e=>{const k=e.target.id;if(['sort','who','month','item'].includes(k)){view[k]=e.target.value;renderList()}});
-$('#now').textContent=dmy(today());
-(async()=>{
-  const fail=m=>{$('#app').innerHTML=`<p class="bad">${m}</p>`};
-  const timer=setTimeout(()=>fail('Məlumat yüklənmədi. Claude hesabınıza daxil olduğunuzu və interneti yoxlayın.'),12000);
-  db=await window.claude?.use('db');
-  if(!db){clearTimeout(timer);return fail('Yaddaş əlçatan deyil. Səhifəni Claude hesabınıza daxil olaraq açın.')}
-  window.claude.use('downloads').then(x=>{dl=x;render()});
-  for(const k of Object.keys(data))db.collection(k).onSnapshot(s=>{
-    data[k]=s.docs.map(d=>({...d.data(),id:d.id}));
-    if(Object.values(data).every(v=>v!==null)){clearTimeout(timer);render()}
-  },()=>{clearTimeout(timer);fail('Məlumat oxunmadı. Səhifəni yenidən açın.')});
-})();
-</script>
-</body>
-</html>
+const INITIAL={"debts": [{"id": 1, "date": "2026-09-01", "description": "Köhnə borc", "jars": 0, "kg": 0, "unitPrice": 0, "amount": 500.0}, {"id": 2, "date": "2026-10-05", "description": "Gilas turşusu", "jars": 48, "kg": 3.0, "unitPrice": 7.0, "amount": 336.0}, {"id": 3, "date": "2026-10-08", "description": "Xar tut mürəbbə", "jars": 10, "kg": 3.0, "unitPrice": 20.0, "amount": 200.0}, {"id": 4, "date": "2026-10-30", "description": "Çiyələk mürəbbəsi", "jars": 25, "kg": 3.0, "unitPrice": 13.0, "amount": 325.0}, {"id": 5, "date": "2026-10-30", "description": "Vişnə mürəbbəsi", "jars": 20, "kg": 3.0, "unitPrice": 20.0, "amount": 400.0}, {"id": 6, "date": "2026-10-30", "description": "Gavalı mürəbbəsi", "jars": 10, "kg": 3.0, "unitPrice": 15.0, "amount": 150.0}, {"id": 7, "date": "2026-11-25", "description": "Gilas mürəbbəsi", "jars": 30, "kg": 3.0, "unitPrice": 22.0, "amount": 660.0}, {"id": 8, "date": "2026-11-25", "description": "Çiyələk mürəbbəsi", "jars": 25, "kg": 3.0, "unitPrice": 13.0, "amount": 325.0}, {"id": 9, "date": "2026-12-08", "description": "Çiyələk mürəbbəsi", "jars": 35, "kg": 3.0, "unitPrice": 13.0, "amount": 455.0}, {"id": 10, "date": "2026-12-08", "description": "Gilas mürəbbəsi", "jars": 10, "kg": 3.0, "unitPrice": 22.0, "amount": 220.0}, {"id": 11, "date": "2026-12-08", "description": "Vişnə mürəbbəsi", "jars": 15, "kg": 3.0, "unitPrice": 20.0, "amount": 300.0}, {"id": 12, "date": "2026-12-27", "description": "Vişnə mürəbbəsi", "jars": 10, "kg": 3.0, "unitPrice": 20.0, "amount": 200.0}, {"id": 13, "date": "2026-12-27", "description": "Gilas mürəbbəsi", "jars": 10, "kg": 3.0, "unitPrice": 22.0, "amount": 220.0}, {"id": 14, "date": "2026-12-27", "description": "Çiyələk mürəbbəsi", "jars": 36, "kg": 3.0, "unitPrice": 13.0, "amount": 468.0}], "payments": []};
+const KEY='murabbe-ledger-v1';let state=load(),theme=localStorage.getItem('murabbe-theme')||'auto';
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.debts)&&Array.isArray(x.payments))return x}catch(e){}return structuredClone(INITIAL)}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+const money=n=>(Number(n)||0).toLocaleString('az-AZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₼';
+const date=s=>s?new Date(s+'T00:00:00').toLocaleDateString('az-AZ'):'—';
+function allocations(){let left=state.debts.map(d=>({id:d.id,left:Number(d.amount)||0,paid:0}));let payments=[...state.payments].sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);let total=0;payments.forEach(p=>{let rem=Number(p.amount)||0;total+=rem;left.forEach(d=>{let x=Math.min(d.left,rem);d.left-=x;d.paid+=x;rem-=x});});return {rows:left,total,over:Math.max(0,total-state.debts.reduce((s,d)=>s+(+d.amount||0),0))}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function status(r){return r.left<.005?'<span class="pill paid">Ödənilib</span>':r.paid>0?'<span class="pill partial">Qismən</span>':'<span class="pill">Ödənilməyib</span>'}
+function render(){let a=allocations(),total=state.debts.reduce((s,d)=>s+(+d.amount||0),0),bal=Math.max(0,total-a.total);document.getElementById('totalDebt').textContent=money(total);document.getElementById('totalPaid').textContent=money(a.total);document.getElementById('balance').textContent=money(bal);document.getElementById('overpay').textContent=money(a.over);document.getElementById('recordCount').textContent=state.debts.length+' qeyd';
+let rows=[...state.debts].sort((x,y)=>y.date.localeCompare(x.date)||y.id-x.id);document.getElementById('debtTable').innerHTML=rows.length?`<table><thead><tr><th>Tarix</th><th>Təsvir</th><th>Banka</th><th>Məbləğ</th><th>Ödənilib</th><th>Qalıq</th><th>Status</th><th></th></tr></thead><tbody>${rows.filter(d=>(d.description+' '+d.date).toLowerCase().includes((document.getElementById('debtSearch')?.value||'').toLowerCase())).map(d=>{let r=a.rows.find(x=>x.id===d.id)||{left:d.amount,paid:0};return `<tr><td class="num">${date(d.date)}</td><td><b>${esc(d.description)}</b>${d.jars?`<div class="muted">${d.jars} banka × ${d.kg} kq</div>`:''}</td><td class="num">${d.jars||'—'}</td><td class="num">${money(d.amount)}</td><td class="num">${money(r.paid)}</td><td class="num"><b>${money(r.left)}</b></td><td>${status(r)}</td><td><button class="btn small" onclick="editDebt(${d.id})">Dəyiş</button> <button class="btn small danger" onclick="delDebt(${d.id})">Sil</button></td></tr>`}).join('')}</tbody></table>`:'<div class="empty">Hələ qeyd yoxdur.</div>';
+let ps=[...state.payments].sort((x,y)=>y.date.localeCompare(x.date)||y.id-x.id);document.getElementById('paymentTable').innerHTML=ps.length?`<table><thead><tr><th>Tarix</th><th>Məbləğ</th><th>Necə verdi / qeyd</th><th></th></tr></thead><tbody>${ps.map(p=>`<tr><td>${date(p.date)}</td><td><b>${money(p.amount)}</b></td><td>${esc(p.note||'—')}</td><td><button class="btn small danger" onclick="delPayment(${p.id})">Sil</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Ödəniş qeydə alınmayıb.</div>';
+let recent=[...state.debts.map(d=>({date:d.date,desc:d.description,amount:d.amount,type:'Mal / borc'})),...state.payments.map(p=>({date:p.date,desc:p.note||'Ödəniş',amount:p.amount,type:'Ödəniş'}))].sort((x,y)=>y.date.localeCompare(x.date)).slice(0,6);document.getElementById('recent').innerHTML=recent.length?`<table><thead><tr><th>Tarix</th><th>Əməliyyat</th><th>Məbləğ</th></tr></thead><tbody>${recent.map(x=>`<tr><td>${date(x.date)}</td><td>${esc(x.desc)}<div class="muted">${x.type}</div></td><td class="num">${money(x.amount)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Əməliyyat yoxdur.</div>'}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2200)}
+function switchTab(tab){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hidden',v.id!==tab));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+function resetDebt(){document.getElementById('debtForm').reset();document.getElementById('editId').value='';document.getElementById('dDate').value=new Date().toISOString().slice(0,10);document.getElementById('formTitle').textContent='Yeni mal / borc əlavə et';}
+function editDebt(id){let d=state.debts.find(x=>x.id===id);if(!d)return;let paid=allocations().rows.find(x=>x.id===id)?.paid||0;if(paid>0){toast('Ödəniş düşmüş qeydi dəyişmək olmaz. Əvvəl ödənişi silin.');return}switchTab('add');document.getElementById('editId').value=id;document.getElementById('dDate').value=d.date;document.getElementById('dDesc').value=d.description;document.getElementById('dJars').value=d.jars;document.getElementById('dKg').value=d.kg;document.getElementById('dPrice').value=d.unitPrice;document.getElementById('dAmount').value=d.amount;document.getElementById('formTitle').textContent='Qeydi dəyiş';}
+function delDebt(id){if(allocations().rows.find(x=>x.id===id)?.paid>0){toast('Bu borca ödəniş düşüb. Əvvəl ödənişi silin.');return}if(confirm('Bu qeydi silmək istəyirsiniz?')){state.debts=state.debts.filter(d=>d.id!==id);save();toast('Qeyd silindi')}}
+function delPayment(id){if(confirm('Ödənişi silmək istəyirsiniz? Borc qalıqları yenidən hesablanacaq.')){state.payments=state.payments.filter(p=>p.id!==id);save();toast('Ödəniş silindi')}}
+document.getElementById('debtForm').onsubmit=e=>{e.preventDefault();let id=+document.getElementById('editId').value;let jars=+document.getElementById('dJars').value||0,kg=+document.getElementById('dKg').value||0,price=+document.getElementById('dPrice').value||0,amount=document.getElementById('dAmount').value!==''?+document.getElementById('dAmount').value:jars*price;if(amount<=0){toast('Məbləğ sıfırdan böyük olmalıdır');return}let d={id:id||Math.max(0,...state.debts.map(x=>x.id))+1,date:document.getElementById('dDate').value,description:document.getElementById('dDesc').value.trim(),jars,kg,unitPrice:price,amount};if(id)state.debts=state.debts.map(x=>x.id===id?d:x);else state.debts.push(d);save();resetDebt();toast('Qeyd yadda saxlanıldı');switchTab('debts')};
+document.getElementById('paymentForm').onsubmit=e=>{e.preventDefault();let amount=+document.getElementById('pAmount').value;if(amount<=0)return;state.payments.push({id:Math.max(0,...state.payments.map(x=>x.id))+1,date:document.getElementById('pDate').value,amount,note:document.getElementById('pNote').value.trim()});save();e.target.reset();document.getElementById('pDate').value=new Date().toISOString().slice(0,10);toast('Ödəniş qeydə alındı');switchTab('payments')};
+document.getElementById('dJars').oninput=calc;document.getElementById('dPrice').oninput=calc;function calc(){if(!document.getElementById('editId').value)document.getElementById('dAmount').value=((+document.getElementById('dJars').value||0)*(+document.getElementById('dPrice').value||0)).toFixed(2)}
+document.getElementById('cancelDebt').onclick=resetDebt;document.getElementById('addDebtBtn').onclick=()=>{resetDebt();switchTab('add')};document.getElementById('addPaymentBtn').onclick=()=>switchTab('add');document.getElementById('debtSearch').oninput=render;
+document.getElementById('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='murabbe-yedek-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('themeBtn').onclick=()=>{theme=theme==='auto'?'light':theme==='light'?'dark':'auto';localStorage.setItem('murabbe-theme',theme);applyTheme()};function applyTheme(){document.body.classList.remove('dark','auto');if(theme==='dark')document.body.classList.add('dark');if(theme==='auto')document.body.classList.add('auto');document.getElementById('themeBtn').textContent=theme==='auto'?'◐ Avto':theme==='light'?'☀ Gündüz':'☾ Gecə'}applyTheme();
+document.getElementById('dDate').value=new Date().toISOString().slice(0,10);document.getElementById('pDate').value=new Date().toISOString().slice(0,10);render();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
